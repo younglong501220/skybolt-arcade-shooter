@@ -65,7 +65,7 @@ export class GameEngine {
     this.callbacks = callbacks;
 
     // Load saved high score
-    const savedHi = localStorage.getItem('raiden_hiscore');
+    const savedHi = (localStorage.getItem('skybolt_hiscore') ?? localStorage.getItem('raiden_hiscore'));
     if (savedHi) {
       this.hiScore = Math.max(100000, parseInt(savedHi, 10) || 100000);
     }
@@ -548,7 +548,7 @@ export class GameEngine {
     sounds.stopBgm();
     if (this.score > this.hiScore) {
       this.hiScore = this.score;
-      localStorage.setItem('raiden_hiscore', this.hiScore.toString());
+      localStorage.setItem('skybolt_hiscore', this.hiScore.toString());
     }
     this.callbacks.onGameOver(this.score, this.currentStage);
   }
@@ -557,7 +557,7 @@ export class GameEngine {
     this.score += pts;
     if (this.score > this.hiScore) {
       this.hiScore = this.score;
-      localStorage.setItem('raiden_hiscore', this.hiScore.toString());
+      localStorage.setItem('skybolt_hiscore', this.hiScore.toString());
     }
     this.callbacks.onScoreUpdate(this.score, this.hiScore);
   }
@@ -834,7 +834,7 @@ export class GameEngine {
   }
 }
 
-// --- Player Fighter Craft (Raiden Mk-II Fighting Thunder) ---
+// --- Player Fighter Craft (Skybolt Mk-II Fighting Thunder) ---
 class PlayerCraft {
   private engine: GameEngine;
   public x: number;
@@ -1045,7 +1045,7 @@ class PlayerCraft {
   }
 }
 
-// --- Iconic Raiden Curved Proton Laser (質子雷射) ---
+// --- Signature Curved Proton Laser (質子雷射) ---
 class ProtonLaserSegment {
   public life: number = 7;
   private power: number;
@@ -1074,7 +1074,7 @@ class ProtonLaserSegment {
 
     for (let i = 0; i <= steps; i++) {
       const t = i / steps;
-      // Signature Raiden bendy wave formula
+      // Signature bendy wave formula
       const wave = Math.sin(engine['frameCount'] * 0.45 + i * 0.6) * (1 - t) * 12;
       const nx = (1 - t) * currX + t * targetX + wave;
       const ny = (1 - t) * currY + t * targetY;
@@ -1315,7 +1315,7 @@ class DropItem {
     if (this.x < 25 || this.x > 455) this.vx *= -1;
 
     this.timer++;
-    // Classic Raiden item flip between Red and Blue every 3.5 seconds
+    // Classic item flip between Red and Blue every 3.5 seconds
     if (this.timer % 210 === 0 && (this.type === 'RED' || this.type === 'BLUE')) {
       this.type = this.type === 'RED' ? 'BLUE' : 'RED';
     }

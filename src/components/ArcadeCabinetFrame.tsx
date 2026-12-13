@@ -31,10 +31,10 @@ export const ArcadeCabinetFrame: React.FC<ArcadeCabinetFrameProps> = ({
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
             <span className="text-xl md:text-2xl font-black italic tracking-widest text-red-500 drop-shadow-[0_0_12px_rgba(239,68,68,0.8)]">
-              雷電 RAIDEN
+              蒼穹雷翼 SKYBOLT
             </span>
             <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded bg-red-600/30 text-red-300 font-bold border border-red-500/40">
-              ARCADE TRIBUTE
+              ORIGINAL ARCADE
             </span>
           </div>
         </div>
@@ -105,7 +105,7 @@ export const ArcadeCabinetFrame: React.FC<ArcadeCabinetFrameProps> = ({
                     質子彎曲雷射 (LASER)
                   </div>
                   <p className="text-[11px] text-gray-300">
-                    拾取藍色晶體。雷電傳奇電漿電鞭！如鞭子般靈動彎曲自動鎖定切割敵機與巨型戰壘。
+                    拾取藍色晶體。蒼穹電漿電鞭！如鞭子般靈動彎曲自動鎖定切割敵機與巨型戰壘。
                   </p>
                 </div>
               </div>
@@ -129,7 +129,7 @@ export const ArcadeCabinetFrame: React.FC<ArcadeCabinetFrameProps> = ({
 
             {/* Bottom Brand */}
             <div className="text-[10px] text-gray-500 text-center border-t border-slate-800 pt-2">
-              SEIBU KAIHATSU TRIBUTE © 2026
+              SKYBOLT ORIGINAL ARCADE © 2026
             </div>
           </aside>
         )}

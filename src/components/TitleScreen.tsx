@@ -22,12 +22,12 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       {/* Top Banner */}
       <div className="text-center pt-2">
         <div className="inline-block px-3 py-1 rounded-full bg-red-600/30 border border-red-500/50 text-[11px] font-bold text-red-300 tracking-widest uppercase mb-2 animate-pulse">
-          ★ 經典街機 100% 網頁重製版 ★
+          ★ 原創街機 100% 網頁版 ★
         </div>
 
-        {/* Raiden Retro Arcade Title */}
+        {/* Skybolt Retro Arcade Title */}
         <h1 className="text-4xl md:text-5xl font-black italic tracking-widest text-transparent bg-clip-text bg-gradient-to-b from-red-400 via-red-600 to-amber-500 drop-shadow-[0_4px_16px_rgba(239,68,68,0.9)]">
-          雷電 RAIDEN
+          蒼穹雷翼 SKYBOLT
         </h1>
         <p className="text-xs md:text-sm text-cyan-400 font-bold tracking-wider mt-1">
           PLASMA LASER & VULCAN SPECIAL ASSAULT

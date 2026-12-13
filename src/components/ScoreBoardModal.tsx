@@ -20,7 +20,7 @@ export const ScoreBoardModal: React.FC<ScoreBoardModalProps> = ({
   if (!isOpen) return null;
 
   // Retrieve scores from localStorage
-  const saved = localStorage.getItem('raiden_leaderboard');
+  const saved = (localStorage.getItem('skybolt_leaderboard') ?? localStorage.getItem('raiden_leaderboard'));
   const scores: HighScoreEntry[] = saved
     ? JSON.parse(saved)
     : [

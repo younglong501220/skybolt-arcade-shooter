@@ -35,7 +35,7 @@ export default function App() {
   // Settings State with LocalStorage
   const [settings, setSettings] = useState<GameSettings>(() => {
     try {
-      const saved = localStorage.getItem('raiden_settings');
+      const saved = (localStorage.getItem('skybolt_settings') ?? localStorage.getItem('raiden_settings'));
       return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : DEFAULT_SETTINGS;
     } catch {
       return DEFAULT_SETTINGS;
@@ -61,7 +61,7 @@ export default function App() {
   // Save settings when changed
   const handleUpdateSettings = (newSettings: GameSettings) => {
     setSettings(newSettings);
-    localStorage.setItem('raiden_settings', JSON.stringify(newSettings));
+    localStorage.setItem('skybolt_settings', JSON.stringify(newSettings));
     if (engineRef.current) {
       engineRef.current.updateSettings(newSettings);
     }
@@ -161,12 +161,12 @@ export default function App() {
       date: new Date().toISOString().split('T')[0],
     };
 
-    const saved = localStorage.getItem('raiden_leaderboard');
+    const saved = (localStorage.getItem('skybolt_leaderboard') ?? localStorage.getItem('raiden_leaderboard'));
     let list: HighScoreEntry[] = saved ? JSON.parse(saved) : [];
     list.push(entry);
     list.sort((a, b) => b.score - a.score);
     list = list.slice(0, 10);
-    localStorage.setItem('raiden_leaderboard', JSON.stringify(list));
+    localStorage.setItem('skybolt_leaderboard', JSON.stringify(list));
     setPendingScore(null);
     setIsLeaderboardOpen(true);
   };
